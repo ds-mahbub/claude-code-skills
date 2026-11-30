@@ -1,6 +1,6 @@
 # Coding guidelines (Karpathy)
 
-From https://github.com/multica-ai/andrej-karpathy-skills (Andrej Karpathy's notes on LLM coding pitfalls), adapted in https://github.com/ds-mahbub/project-101 to fit ECC and the optional quant/trading rules.
+From https://github.com/multica-ai/andrej-karpathy-skills (Andrej Karpathy's notes on LLM coding pitfalls), adapted in https://github.com/ds-mahbub/claude-code-skills to fit ECC and the optional quant/trading rules.
 They bias toward caution over speed; for trivial tasks, use judgment.
 When rules conflict: safety rules in `~/.claude/rules/quant-trading.md` (if installed) win, then the project's CLAUDE.md, then these guidelines, then the generic ECC rules in `~/.claude/rules/ecc/`.
 

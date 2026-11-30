@@ -1,11 +1,11 @@
-# project-101
+# claude-code-skills
 
-A playbook that sets up Claude Code for new and existing projects: coding guidelines, ECC, Graphify, UI design tools, browser QA and starter templates, installed at pinned, reviewed versions.
+Vetted Claude Code skills and agent skills, installed with one command: CLAUDE.md coding guidelines, UI design skills, Playwright MCP, ECC and a project setup playbook (`project-101.md`), all pinned and security-reviewed.
 
 ## Use it with Claude
 1. Clone once:
    ```bash
-   git clone https://github.com/ds-mahbub/project-101.git ~/.claude/project-101
+   git clone https://github.com/ds-mahbub/claude-code-skills.git ~/.claude/project-101
    ```
 2. Open Claude Code in your project folder (new or existing). For a new project, describe the idea first, then say:
    > Apply ~/.claude/project-101/project-101.md to this project.

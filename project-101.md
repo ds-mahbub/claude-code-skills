@@ -2,7 +2,7 @@
 
 For Claude. The user points here when starting a new project (after sharing the idea) or when bringing an existing project up to this setup. Read the whole file, then run the flow in §0.
 
-- **Repo:** https://github.com/ds-mahbub/project-101 (this playbook, the installer, rule files and templates)
+- **Repo:** https://github.com/ds-mahbub/claude-code-skills (this playbook, the installer, rule files and templates)
 - **Local clone:** `~/.claude/project-101`. Clone it there if missing; `git pull` to update.
 - Works on macOS and Linux; on Windows, use WSL.
 
@@ -37,7 +37,7 @@ For Claude. The user points here when starting a new project (after sharing the 
 ## 2. Machine setup
 ```bash
 P101=~/.claude/project-101
-[ -d "$P101/.git" ] || git clone https://github.com/ds-mahbub/project-101.git "$P101"
+[ -d "$P101/.git" ] || git clone https://github.com/ds-mahbub/claude-code-skills.git "$P101"
 git -C "$P101" pull --ff-only
 "$P101/install.sh" --check
 ```
