@@ -1,0 +1,46 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-added-large-files
+        args: ["--maxkb=1024"]
+      - id: check-merge-conflict
+      - id: check-toml
+      - id: check-yaml
+      - id: detect-private-key
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.4
+    hooks:
+      - id: ruff-check
+        args: ["--fix"]
+      - id: ruff-format
+
+  # Local hooks reuse each app's locked environment instead of duplicating deps here.
+  - repo: local
+    hooks:
+      - id: mypy
+        name: mypy (apps/api)
+        entry: uv run --directory apps/api mypy src tests
+        language: system
+        files: ^apps/api/(src|tests)/
+        pass_filenames: false
+      - id: eslint
+        name: eslint (apps/web)
+        entry: npm --prefix apps/web run lint
+        language: system
+        files: ^apps/web/.*\.(ts|tsx|mjs)$
+        pass_filenames: false
+      - id: tsc
+        name: tsc (apps/web)
+        entry: npm --prefix apps/web run typecheck
+        language: system
+        files: ^apps/web/.*\.(ts|tsx)$
+        pass_filenames: false

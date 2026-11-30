@@ -1,0 +1,40 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Data & artifacts (shared data lives in $DATA_ROOT); root only, so src/<pkg>/data/ is tracked
+/data/
+models/artifacts/
+mlruns/
+*.parquet
+*.duckdb
+*.db
+*.h5
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Graphify (rebuilt locally by git hooks)
+graphify-out/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/settings.json
