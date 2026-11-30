@@ -1,6 +1,6 @@
 # Templates
 
-Starter files for the scaffold step in `../project-101.md` (§6). Copy, then replace placeholders; don't regenerate.
+Starter files for the scaffold step in `../PLAYBOOK.md` (§6). Copy, then replace placeholders; don't regenerate.
 
 | Placeholder | Meaning | Example |
 |---|---|---|

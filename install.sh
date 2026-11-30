@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# project-101 installer: checks or installs the Claude Code setup described in project-101.md.
+# claude-code-skills installer: checks or installs the Claude Code setup described in PLAYBOOK.md.
 #   ./install.sh --check   report status only, change nothing
 #   ./install.sh           install what is missing
 #   ./install.sh --force   also replace installed copies that differ from the pinned versions
@@ -7,7 +7,7 @@
 # Replaced rule files are kept as <file>.bak. Works on macOS and Linux (Windows: use WSL).
 set -euo pipefail
 
-# ---- Pinned, reviewed versions (keep project-101.md section 10 in sync) ----
+# ---- Pinned, reviewed versions (keep PLAYBOOK.md section 10 in sync) ----
 ECC_MARKETPLACE="affaan-m/ECC"
 ECC_REPO="https://github.com/affaan-m/ECC.git"
 ECC_SHA="c05b2d6614f62f6db0047669aa4eefb223d478f9" # v2.2.3 (rule packs)
@@ -112,6 +112,23 @@ install_rules() {
   fi
 }
 
+install_local_skill() { # <name>: a skill shipped in this repo
+  local src="$REPO_DIR/skills/$1" dest="$CLAUDE_DIR/skills/$1"
+  if [ ! -d "$dest" ]; then
+    if [ "$CHECK" -eq 1 ]; then
+      missing "skill $1"
+    else
+      mkdir -p "$CLAUDE_DIR/skills" && cp -R "$src" "$dest" && done_ "skill $1"
+    fi
+  elif diff -rq "$src" "$dest" >/dev/null 2>&1; then
+    ok "skill $1"
+  elif replace_allowed; then
+    rm -rf "$dest" && cp -R "$src" "$dest" && done_ "skill $1 (updated)"
+  else
+    differs "skill $1 (see: diff -ru $dest $src; --force replaces it)"
+  fi
+}
+
 install_ecc() {
   if [ -z "$CLAUDE_BIN" ]; then
     missing "ECC plugin (needs the claude CLI)"
@@ -186,7 +203,7 @@ install_design_md() {
 }
 
 install_skill() { # <name> <repo-url> <sha> <subpath>
-  local dest="$CLAUDE_DIR/skills/$1" marker="$CLAUDE_DIR/skills/$1/.project-101-sha" src
+  local dest="$CLAUDE_DIR/skills/$1" marker="$CLAUDE_DIR/skills/$1/.claude-code-skills-sha" src
   if [ -f "$marker" ] && [ "$(cat "$marker")" = "$3" ]; then
     ok "skill $1 @ ${3:0:7}"
     return
@@ -226,11 +243,13 @@ install_playwright() {
 }
 
 CLAUDE_BIN="$(find_claude)"
-if [ "$CHECK" -eq 1 ]; then echo "project-101: checking (no changes)"; else echo "project-101: installing what is missing"; fi
+if [ "$CHECK" -eq 1 ]; then echo "claude-code-skills: checking (no changes)"; else echo "claude-code-skills: installing what is missing"; fi
 echo "Base tools"
 check_tools
 echo "Rules ($CLAUDE_DIR/rules)"
 install_rules
+echo "Playbook"
+install_local_skill claude-code-skills
 echo "ECC"
 install_ecc
 echo "Graphify"

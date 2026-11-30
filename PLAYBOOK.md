@@ -1,9 +1,10 @@
-# Project 101: Claude Code project setup
+# claude-code-skills: project setup playbook
 
 For Claude. The user points here when starting a new project (after sharing the idea) or when bringing an existing project up to this setup. Read the whole file, then run the flow in §0.
 
 - **Repo:** https://github.com/ds-mahbub/claude-code-skills (this playbook, the installer, rule files and templates)
-- **Local clone:** `~/.claude/project-101`. Clone it there if missing; `git pull` to update.
+- **Local clone:** `~/.claude/claude-code-skills`. Clone it there if missing; `git pull` to update.
+- **Also available as the `/claude-code-skills` skill:** `npx skills add ds-mahbub/claude-code-skills`, or installed by `install.sh`.
 - Works on macOS and Linux; on Windows, use WSL.
 
 ## 0. Flow
@@ -25,7 +26,7 @@ For Claude. The user points here when starting a new project (after sharing the 
 | Quant/trading rules (optional) | this repo | `~/.claude/rules/quant-trading.md` | Live-trading safety, backtest hygiene, testing tiers; override ECC defaults | Trading, research and ML projects |
 | Frontend rule | this repo | `~/.claude/rules/frontend.md` (loads on UI files) | DESIGN.md first, which skill when, accessibility minimums, scaled browser QA | Web |
 | Graphify | https://github.com/Graphify-Labs/graphify | `graphifyy` uv tool, skill `~/.claude/skills/graphify`, a graph per project | Knowledge graph for code navigation, plus a cross-project global graph | Every project |
-| Templates | this repo | `~/.claude/project-101/templates/` (copied per project) | Starter configs with verified versions: pyproject, pre-commit (gitleaks, ruff, mypy), CI | Every project |
+| Templates | this repo | `~/.claude/claude-code-skills/templates/` (copied per project) | Starter configs with verified versions: pyproject, pre-commit (gitleaks, ruff, mypy), CI | Every project |
 | Awesome DESIGN.md | https://github.com/VoltAgent/awesome-design-md | `~/.claude/design-md` | 84 brand design systems as `DESIGN.md` bases, so the UI has one consistent look | Web |
 | Impeccable | https://github.com/pbakaus/impeccable | skill `~/.claude/skills/impeccable` | Design, audit and polish for app UI and dashboards; anti-slop detector | Web |
 | Taste Skill | https://github.com/Leonxlnx/taste-skill | skill `~/.claude/skills/design-taste-frontend` | Marketing, landing and company pages that don't look AI-generated | Web with marketing pages |
@@ -36,10 +37,10 @@ For Claude. The user points here when starting a new project (after sharing the 
 
 ## 2. Machine setup
 ```bash
-P101=~/.claude/project-101
-[ -d "$P101/.git" ] || git clone https://github.com/ds-mahbub/claude-code-skills.git "$P101"
-git -C "$P101" pull --ff-only
-"$P101/install.sh" --check
+CCS=~/.claude/claude-code-skills
+[ -d "$CCS/.git" ] || git clone https://github.com/ds-mahbub/claude-code-skills.git "$CCS"
+git -C "$CCS" pull --ff-only
+"$CCS/install.sh" --check
 ```
 - `--check` reports each item as `ok`, `MISSING` or `DIFFERS` and changes nothing. Show the user the result.
 - Ask before installing, in one AskUserQuestion call: install the missing items? Include the optional quant/trading rules (recommended for trading, research or ML work)? Then run `install.sh`, with `--quant` if yes.
@@ -93,7 +94,7 @@ Tools not listed for a type stay installed but get no per-project setup.
 - Exact tool versions, verified against the registries (PyPI, crates.io, npm) now, not from memory. Where they differ from `templates/README.md`, use the newer verified ones and say so.
 
 ## 6. Scaffold (after approval)
-- Copy config files from `~/.claude/project-101/templates/<lang>/` and fill the placeholders (see `templates/README.md`); don't regenerate them.
+- Copy config files from `~/.claude/claude-code-skills/templates/<lang>/` and fill the placeholders (see `templates/README.md`); don't regenerate them.
 - Read data from the shared data store (`$DATA_ROOT`) if the workspace has one, not a per-project copy. Reuse shared libraries before writing new adapters.
 
 Base layout (keep only what the project type needs):
@@ -164,7 +165,7 @@ Never re-run the intake, the scaffold or a scaffold commit on a project that alr
 4. **Ask:** one AskUserQuestion call (`multiSelect`) listing the gaps worth fixing, recommended ones first.
 5. **Apply only the chosen items, surgically:** merge into existing configs rather than replacing them with template files; keep the project's stack, versions and style; no dependency upgrades unless asked.
 6. **Verify:** run the project's own install, lint, type check and tests before and after, and report both.
-7. **Record and commit:** note what was adopted in the project `CLAUDE.md`. Commit only when the user asks, on a branch (e.g. `chore/project-101`), as `chore: adopt project-101 baseline`.
+7. **Record and commit:** note what was adopted in the project `CLAUDE.md`. Commit only when the user asks, on a branch (e.g. `chore/claude-code-skills`), as `chore: adopt claude-code-skills baseline`.
 
 ## 10. Pinned versions
 Reviewed on 2026-11-30 and pinned in `install.sh`, which is the source of truth (keep this line in sync): ECC v2.2.3 (rule packs at `c05b2d6`) · graphify 0.9.100 · awesome-design-md `fcc7028` · impeccable 4.12.0 (`89dd7ea`) · taste-skill 2.5.1 (`952435f`) · vercel-labs/agent-skills `5a37a63` (web-design-guidelines 1.1.0) · `@playwright/mcp` 0.0.86.

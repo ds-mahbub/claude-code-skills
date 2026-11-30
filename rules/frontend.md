@@ -6,7 +6,7 @@ paths:
 # Frontend Rules
 
 For web UI work. Precedence and process scaling come from `~/.claude/rules/karpathy.md`.
-Installed at user level by project-101 (`install.sh`): skills `impeccable`, `design-taste-frontend` and `web-design-guidelines` (`~/.claude/skills/`), the design library `~/.claude/design-md/`, and the `playwright` MCP server.
+Installed at user level by claude-code-skills (`install.sh`): skills `impeccable`, `design-taste-frontend` and `web-design-guidelines` (`~/.claude/skills/`), the design library `~/.claude/design-md/`, and the `playwright` MCP server.
 
 ## 1. Design system (DESIGN.md)
 - Read the project's root `DESIGN.md` before creating or changing UI. None yet: offer a base from `~/.claude/design-md/design-md/<brand>/DESIGN.md` (catalogue with one-line descriptions: `~/.claude/design-md/README.md`) before building.
