@@ -64,7 +64,7 @@ Optional: `install.sh --quant` adds rules for trading and research code (paper t
 - CI runs gitleaks and shellcheck on every push.
 
 ## Contributing
-Issues and pull requests are welcome, especially reviewed version bumps (include what changed upstream and what you checked) and new templates. If this saves you setup time, a star helps other people find it.
+Issues and pull requests are welcome, especially reviewed version bumps (include what changed upstream and what you checked) and new templates. To propose a tool, use the [Suggest a tool](https://github.com/ds-mahbub/claude-code-skills/issues/new?template=suggest-a-tool.yml) form. How tools are reviewed, pinned and updated is in [MAINTAINING.md](MAINTAINING.md); a weekly check opens an issue when any pinned tool has a newer upstream version. If this saves you setup time, a star helps other people find it.
 
 ## Credits and licence
 `rules/karpathy.md` adapts [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) (MIT). Every other tool above is installed from its own repository under its own licence. This project is not affiliated with or endorsed by Anthropic or by any of the projects listed.

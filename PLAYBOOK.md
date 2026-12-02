@@ -170,4 +170,4 @@ Never re-run the intake, the scaffold or a scaffold commit on a project that alr
 ## 10. Pinned versions
 Reviewed on 2026-11-30 and pinned in `install.sh`, which is the source of truth (keep this line in sync): ECC v2.2.3 (rule packs at `c05b2d6`) · graphify 0.9.100 · awesome-design-md `fcc7028` · impeccable 4.12.0 (`89dd7ea`) · taste-skill 2.5.1 (`952435f`) · vercel-labs/agent-skills `5a37a63` (web-design-guidelines 1.1.0) · `@playwright/mcp` 0.0.86.
 
-To change a tool, update §1, the pin block at the top of `install.sh` and this section together.
+To add a tool or change a pin, follow [MAINTAINING.md](MAINTAINING.md): it updates §1, the pin block at the top of `install.sh` and this section together.

@@ -1,0 +1,47 @@
+name: check-updates
+
+on:
+  schedule:
+    - cron: "0 6 * * 1" # Mondays, 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Compare pinned tools with upstream
+        id: check
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set +e
+          python3 scripts/check-updates.py --markdown report.md
+          echo "status=$?" >> "$GITHUB_OUTPUT"
+      - name: Keep one tracking issue current
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          STATUS: ${{ steps.check.outputs.status }}
+        run: |
+          gh label create upstream-updates --color 0E8A16 --description "Pinned tools with newer upstream versions" --force
+          number=$(gh issue list --label upstream-updates --state open --json number --jq '.[0].number // empty')
+          case "$STATUS" in
+            10)
+              if [ -n "$number" ]; then
+                gh issue edit "$number" --body-file report.md
+              else
+                gh issue create --title "Upstream updates available" --label upstream-updates --body-file report.md
+              fi ;;
+            0)
+              if [ -n "$number" ]; then
+                gh issue close "$number" --comment "All pins are current as of $(date -u +%F)."
+              fi ;;
+            *)
+              echo "check-updates.py failed (exit $STATUS); see the step above"
+              exit 1 ;;
+          esac

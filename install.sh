@@ -10,7 +10,8 @@ set -euo pipefail
 # ---- Pinned, reviewed versions (keep PLAYBOOK.md section 10 in sync) ----
 ECC_MARKETPLACE="affaan-m/ECC"
 ECC_REPO="https://github.com/affaan-m/ECC.git"
-ECC_SHA="c05b2d6614f62f6db0047669aa4eefb223d478f9" # v2.2.3 (rule packs)
+ECC_SHA="c05b2d6614f62f6db0047669aa4eefb223d478f9" # commit of tag v2.2.3 (plugin and rule packs)
+ECC_VERSION="2.2.3"
 ECC_RULE_PACKS="${ECC_RULE_PACKS:-common python typescript}"
 GRAPHIFY_SPEC="graphifyy[leiden,pdf,sql]==0.9.100"
 DESIGN_MD_REPO="https://github.com/VoltAgent/awesome-design-md.git"
@@ -130,18 +131,24 @@ install_local_skill() { # <name>: a skill shipped in this repo
 }
 
 install_ecc() {
+  local listing version
   if [ -z "$CLAUDE_BIN" ]; then
     missing "ECC plugin (needs the claude CLI)"
-  elif "$CLAUDE_BIN" plugin list 2>/dev/null | grep -q "ecc@ecc"; then
-    ok "ECC plugin"
+  elif listing="$("$CLAUDE_BIN" plugin list 2>/dev/null | grep -A3 "ecc@ecc")"; then
+    version="$(printf '%s\n' "$listing" | sed -n 's/.*Version: *//p' | head -n 1)"
+    if [ "$version" = "$ECC_VERSION" ]; then
+      ok "ECC plugin $version"
+    else
+      differs "ECC plugin is ${version:-unknown}, pinned $ECC_VERSION (update it from /plugin in Claude Code)"
+    fi
   elif [ "$CHECK" -eq 1 ]; then
     missing "ECC plugin"
   elif { "$CLAUDE_BIN" plugin marketplace list 2>/dev/null | grep -qw ecc ||
-    "$CLAUDE_BIN" plugin marketplace add "$ECC_MARKETPLACE" >/dev/null; } &&
+    "$CLAUDE_BIN" plugin marketplace add "$ECC_MARKETPLACE#$ECC_SHA" >/dev/null; } &&
     "$CLAUDE_BIN" plugin install ecc@ecc --scope user >/dev/null; then
-    done_ "ECC plugin"
+    done_ "ECC plugin $ECC_VERSION"
   else
-    missing "ECC plugin (install failed; in Claude Code run /plugin marketplace add $ECC_MARKETPLACE, then /plugin install ecc@ecc)"
+    missing "ECC plugin (install failed; in Claude Code run /plugin marketplace add $ECC_MARKETPLACE#$ECC_SHA, then /plugin install ecc@ecc)"
   fi
 
   local pack todo="" src

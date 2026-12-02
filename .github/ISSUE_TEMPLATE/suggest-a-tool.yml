@@ -1,0 +1,73 @@
+name: Suggest a tool
+description: Propose a Claude Code skill, MCP server, plugin or rule set to add
+title: "Suggest: "
+labels: ["tool-suggestion"]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Every tool here is pinned to a reviewed version before it ships (see MAINTAINING.md).
+        The more of this you fill in, the faster a review goes.
+  - type: input
+    id: name
+    attributes:
+      label: Tool name
+      placeholder: impeccable
+    validations:
+      required: true
+  - type: input
+    id: repo
+    attributes:
+      label: Repository URL
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What it does
+      description: One or two sentences.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - Skill
+        - MCP server
+        - Plugin
+        - Rules or CLAUDE.md guidelines
+        - Template
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: fit
+    attributes:
+      label: Which projects would use it?
+      multiple: true
+      options:
+        - Every project
+        - Web app
+        - Research or ML
+        - Trading
+        - Data pipeline
+        - Low-latency engine
+        - AI automation
+        - Other
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Why it belongs
+      description: Stars, how actively it's maintained, who uses it, and what gap it fills.
+  - type: textarea
+    id: runs
+    attributes:
+      label: What it runs
+      description: Hooks, scripts, binaries it downloads, network calls; anything you already know.
+  - type: input
+    id: licence
+    attributes:
+      label: Licence
+      placeholder: MIT
