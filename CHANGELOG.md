@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v0.1.2 (2026-12-02)
 - `rules/karpathy.md`: verify before you claim. Facts about code, data, results, versions or status are checked and cited (`file:line` or command output), or marked "unverified"; missing information means stop and ask
 
 ## v0.1.1 (2026-12-02)
