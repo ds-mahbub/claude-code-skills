@@ -51,13 +51,15 @@ Then open Claude Code in a project folder and run `/claude-code-skills`. For a n
 | Web Design Guidelines | Accessibility and UX review | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) ![stars](https://img.shields.io/github/stars/vercel-labs/agent-skills?style=flat&label=%E2%98%85&color=334155) |
 | Playwright MCP | Real-browser screenshots and clicks for visual QA | [microsoft/playwright-mcp](https://github.com/microsoft/playwright-mcp) ![stars](https://img.shields.io/github/stars/microsoft/playwright-mcp?style=flat&label=%E2%98%85&color=334155) |
 | Frontend rule | DESIGN.md first, the right skill per surface, accessibility minimums, browser QA scaled to the change | this repo |
+| Local-first rule | Claude doesn't suggest hosted services that would receive your code or data unless you ask | this repo |
 | Playbook | [`PLAYBOOK.md`](PLAYBOOK.md), run by `/claude-code-skills`: setup for new projects, gap-fixing for existing ones | this repo |
 | Templates | Python and Next.js + FastAPI starters with pre-commit, gitleaks and CI | this repo |
 
 Optional: `install.sh --quant` adds rules for trading and research code (paper trading by default, hard risk limits, no look-ahead, costs in every backtest).
 
 ## How it stays safe
-- Third-party tools install at commits pinned in [`install.sh`](install.sh); a pin moves only after its upstream diff is reviewed.
+- Third-party tools install at commits pinned in [`install.sh`](install.sh); a pin moves only after its upstream diff is reviewed, and only to a release at least 7 days old.
+- A local-first rule stops Claude from passing on sign-up offers for hosted services that would receive your code (graphify's own skill suggests its cloud service).
 - `install.sh --check` reports `ok`, `MISSING` or `DIFFERS` and changes nothing; `--force` replaces a changed rule file only after keeping a `.bak` copy.
 - It never edits your own `CLAUDE.md` (Graphify's own installer adds a 3-line section).
 - Impeccable is installed without its hooks; you turn them on per project if you want them.

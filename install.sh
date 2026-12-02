@@ -13,7 +13,7 @@ ECC_REPO="https://github.com/affaan-m/ECC.git"
 ECC_SHA="c05b2d6614f62f6db0047669aa4eefb223d478f9" # commit of tag v2.2.3 (plugin and rule packs)
 ECC_VERSION="2.2.3"
 ECC_RULE_PACKS="${ECC_RULE_PACKS:-common python typescript}"
-GRAPHIFY_SPEC="graphifyy[leiden,pdf,sql]==0.9.100"
+GRAPHIFY_SPEC="graphifyy[leiden,pdf,sql]==0.9.119"
 DESIGN_MD_REPO="https://github.com/VoltAgent/awesome-design-md.git"
 DESIGN_MD_SHA="fcc70284932276d085f01ef9f83edde90b1258cb"
 IMPECCABLE_REPO="https://github.com/pbakaus/impeccable.git"
@@ -106,6 +106,7 @@ install_rule() { # <file>
 install_rules() {
   install_rule karpathy.md
   install_rule frontend.md
+  install_rule local-first.md
   if [ "$QUANT" -eq 1 ] || [ -f "$CLAUDE_DIR/rules/quant-trading.md" ]; then
     install_rule quant-trading.md
   else
@@ -168,8 +169,20 @@ install_ecc() {
 }
 
 install_graphify() {
+  local want="${GRAPHIFY_SPEC##*==}" have
   if command -v graphify >/dev/null 2>&1; then
-    ok "graphify CLI ($(graphify --version 2>/dev/null | head -n 1))"
+    have="$(graphify --version 2>/dev/null | head -n 1 | awk '{print $NF}')"
+    if [ "$have" = "$want" ]; then
+      ok "graphify CLI $have"
+    elif replace_allowed && command -v uv >/dev/null 2>&1 && uv tool install -q --force "$GRAPHIFY_SPEC"; then
+      done_ "graphify CLI $want (was ${have:-unknown})"
+      # The skill belongs to the CLI version; refresh it so both match the pin.
+      if [ -f "$CLAUDE_DIR/skills/graphify/SKILL.md" ] && graphify install --platform claude >/dev/null 2>&1; then
+        done_ "skill graphify refreshed for $want"
+      fi
+    else
+      differs "graphify CLI is ${have:-unknown}, pinned $want (--force installs the pin)"
+    fi
   elif [ "$CHECK" -eq 1 ]; then
     missing "graphify CLI"
   elif command -v uv >/dev/null 2>&1 && uv tool install -q "$GRAPHIFY_SPEC"; then

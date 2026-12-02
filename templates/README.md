@@ -25,7 +25,7 @@ Versions verified on 2026-11-01 (PyPI / GitHub releases):
 | pip-audit | 2.10.1 | |
 | pydantic-settings | 2.16.2 | |
 | actions/checkout / astral-sh/setup-uv | v7.0.1 / v10.3.3 | |
-| graphifyy (global `uv tool`, extras `leiden,pdf,sql`) | 0.9.100 | installed by `../install.sh`, not a project dependency |
+| graphifyy (global `uv tool`, extras `leiden,pdf,sql`) | 0.9.119 | installed by `../install.sh`, not a project dependency |
 
 At scaffold, re-check versions against the registries; if they moved, use the newer ones and update this table.
 

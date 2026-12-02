@@ -25,6 +25,7 @@ For Claude. The user points here when starting a new project (after sharing the 
 | Karpathy guidelines | https://github.com/multica-ai/andrej-karpathy-skills, adapted in this repo | `~/.claude/rules/karpathy.md` | Think before coding, simplicity, surgical changes, goal-driven checks; rule precedence and process scaling | Every project |
 | Quant/trading rules (optional) | this repo | `~/.claude/rules/quant-trading.md` | Live-trading safety, backtest hygiene, testing tiers; override ECC defaults | Trading, research and ML projects |
 | Frontend rule | this repo | `~/.claude/rules/frontend.md` (loads on UI files) | DESIGN.md first, which skill when, accessibility minimums, scaled browser QA | Web |
+| Local-first rule | this repo | `~/.claude/rules/local-first.md` | Claude doesn't suggest hosted services that would receive your code or data unless you ask | Every project |
 | Graphify | https://github.com/Graphify-Labs/graphify | `graphifyy` uv tool, skill `~/.claude/skills/graphify`, a graph per project | Knowledge graph for code navigation, plus a cross-project global graph | Every project |
 | Templates | this repo | `~/.claude/claude-code-skills/templates/` (copied per project) | Starter configs with verified versions: pyproject, pre-commit (gitleaks, ruff, mypy), CI | Every project |
 | Awesome DESIGN.md | https://github.com/VoltAgent/awesome-design-md | `~/.claude/design-md` | 84 brand design systems as `DESIGN.md` bases, so the UI has one consistent look | Web |
@@ -168,6 +169,6 @@ Never re-run the intake, the scaffold or a scaffold commit on a project that alr
 7. **Record and commit:** note what was adopted in the project `CLAUDE.md`. Commit only when the user asks, on a branch (e.g. `chore/claude-code-skills`), as `chore: adopt claude-code-skills baseline`.
 
 ## 10. Pinned versions
-Reviewed on 2026-11-30 and pinned in `install.sh`, which is the source of truth (keep this line in sync): ECC v2.2.3 (rule packs at `c05b2d6`) · graphify 0.9.100 · awesome-design-md `fcc7028` · impeccable 4.12.0 (`89dd7ea`) · taste-skill 2.5.1 (`952435f`) · vercel-labs/agent-skills `5a37a63` (web-design-guidelines 1.1.0) · `@playwright/mcp` 0.0.86.
+Reviewed on 2026-11-30 and pinned in `install.sh`, which is the source of truth (keep this line in sync): ECC v2.2.3 (plugin and rule packs at `c05b2d6`) · graphify 0.9.119 (reviewed 2026-12-02) · awesome-design-md `fcc7028` · impeccable 4.12.0 (`89dd7ea`) · taste-skill 2.5.1 (`952435f`) · vercel-labs/agent-skills `5a37a63` (web-design-guidelines 1.1.0) · `@playwright/mcp` 0.0.86.
 
 To add a tool or change a pin, follow [MAINTAINING.md](MAINTAINING.md): it updates §1, the pin block at the top of `install.sh` and this section together.

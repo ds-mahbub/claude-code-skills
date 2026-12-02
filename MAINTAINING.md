@@ -7,6 +7,10 @@ Every third-party tool in this repo is pinned to a reviewed version. This file i
 - `PLAYBOOK.md` §10 is the readable copy, and §1 is the catalogue.
 - The README "What's inside" table links each tool with a star badge.
 
+## Rules for every pin
+- Pin only releases or commits at least 7 days old, unless the release fixes a security issue. `check-updates.py` shows each release's age and raises an update only once one qualifies.
+- If a tool's instructions promote a hosted or paid service, keep it only while `rules/local-first.md` cancels that out, and say so in the changelog.
+
 ## Weekly update check
 - `.github/workflows/check-updates.yml` runs every Monday at 06:00 UTC, and on demand from Actions → check-updates → Run workflow.
 - It runs `scripts/check-updates.py` and keeps one open issue, "Upstream updates available" (label `upstream-updates`), up to date; it closes the issue once everything is current.

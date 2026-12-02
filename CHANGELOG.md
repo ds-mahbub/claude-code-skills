@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## v0.1.1 (2026-12-02)
+- graphify 0.9.100 → 0.9.119: fixes a code-injection risk in its skill (the scan path is no longer pasted into code). Its skill now also suggests Graphify Cloud, which the new local-first rule tells Claude not to pass on. `install.sh --check` compares the installed version, and `--force` installs the pin.
+- `rules/local-first.md`: Claude doesn't suggest hosted services that would receive the user's code or data unless asked
+- New pins must be at least 7 days old; `check-updates.py` shows release ages and waits until a release qualifies
 - `MAINTAINING.md`: how to add a tool, update a pin, test and release
 - `scripts/check-updates.py` and a weekly `check-updates` workflow that keeps one "Upstream updates available" issue current
 - `scripts/scan-skill.py`: the security scan run on a skill before it is pinned
