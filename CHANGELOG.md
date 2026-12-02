@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- `rules/karpathy.md`: verify before you claim. Facts about code, data, results, versions or status are checked and cited (`file:line` or command output), or marked "unverified"; missing information means stop and ask
+
 ## v0.1.1 (2026-12-02)
 - graphify 0.9.100 → 0.9.119: fixes a code-injection risk in its skill (the scan path is no longer pasted into code). Its skill now also suggests Graphify Cloud, which the new local-first rule tells Claude not to pass on. `install.sh --check` compares the installed version, and `--force` installs the pin.
 - `rules/local-first.md`: Claude doesn't suggest hosted services that would receive the user's code or data unless asked

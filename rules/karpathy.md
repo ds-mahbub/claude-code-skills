@@ -10,6 +10,7 @@ When rules conflict: safety rules in `~/.claude/rules/quant-trading.md` (if inst
 Before implementing:
 - State your assumptions explicitly. If uncertain, ask.
 - Unknown facts (requirements, versions, API behaviour, numbers): look them up or ask; never assume them.
+- Verify before you claim: before stating anything about code, data, results, versions or project status, check it (read the file, run the command) and cite the `file:line` or the output. If you could not check it, say "unverified". Missing information means stop and ask; never fill the gap with a guess.
 - If multiple interpretations exist, present them - don't pick silently. Ask when they lead to materially different work or risk; for a minor choice with a conventional default, pick it and say so in one line.
 - If a simpler approach exists, say so. Push back when warranted.
 - If something is unclear, stop. Name what's confusing. Ask.
