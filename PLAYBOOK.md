@@ -169,6 +169,6 @@ Never re-run the intake, the scaffold or a scaffold commit on a project that alr
 7. **Record and commit:** note what was adopted in the project `CLAUDE.md`. Commit only when the user asks, on a branch (e.g. `chore/claude-code-skills`), as `chore: adopt claude-code-skills baseline`.
 
 ## 10. Pinned versions
-Reviewed on 2026-11-30 and pinned in `install.sh`, which is the source of truth (keep this line in sync): ECC v2.2.3 (plugin and rule packs at `c05b2d6`) · graphify 0.9.119 (reviewed 2026-12-02) · awesome-design-md `fcc7028` · impeccable 4.12.0 (`89dd7ea`) · taste-skill 2.5.1 (`952435f`) · vercel-labs/agent-skills `5a37a63` (web-design-guidelines 1.1.0) · `@playwright/mcp` 0.0.86.
+Reviewed on 2026-11-30 and pinned in `install.sh`, which is the source of truth (keep this line in sync): ECC v2.2.3 (plugin and rule packs at `c05b2d6`) · graphify 0.9.133 (reviewed 2026-12-31) · awesome-design-md `fcc7028` · impeccable 4.13.20 (`d2467a4`, reviewed 2026-12-31) · taste-skill 2.5.1 (`952435f`) · vercel-labs/agent-skills `18e8440` (web-design-guidelines 1.1.0) · `@playwright/mcp` 0.0.88 (reviewed 2026-12-31).
 
 To add a tool or change a pin, follow [MAINTAINING.md](MAINTAINING.md): it updates §1, the pin block at the top of `install.sh` and this section together.

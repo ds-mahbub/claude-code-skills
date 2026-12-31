@@ -13,16 +13,16 @@ ECC_REPO="https://github.com/affaan-m/ECC.git"
 ECC_SHA="c05b2d6614f62f6db0047669aa4eefb223d478f9" # commit of tag v2.2.3 (plugin and rule packs)
 ECC_VERSION="2.2.3"
 ECC_RULE_PACKS="${ECC_RULE_PACKS:-common python typescript}"
-GRAPHIFY_SPEC="graphifyy[leiden,pdf,sql]==0.9.119"
+GRAPHIFY_SPEC="graphifyy[leiden,pdf,sql]==0.9.133"
 DESIGN_MD_REPO="https://github.com/VoltAgent/awesome-design-md.git"
 DESIGN_MD_SHA="fcc70284932276d085f01ef9f83edde90b1258cb"
 IMPECCABLE_REPO="https://github.com/pbakaus/impeccable.git"
-IMPECCABLE_SHA="89dd7ea1627fa5a68fc528212293fa9e46ee8972" # 4.12.0
+IMPECCABLE_SHA="d2467a4db581015a38ace64c73ed188ce4e1fd00" # 4.13.20 (tag cli-v4.13.20)
 TASTE_REPO="https://github.com/Leonxlnx/taste-skill.git"
 TASTE_SHA="952435f63acece7d2fcb4b4d3c1786c1c43603e0" # 2.5.1
 VERCEL_REPO="https://github.com/vercel-labs/agent-skills.git"
-VERCEL_SHA="5a37a6329fbad3666c3207392a6a7c0110e92efb" # web-design-guidelines 1.1.0
-PLAYWRIGHT_MCP="@playwright/mcp@0.0.86"
+VERCEL_SHA="18e8440f8e9eebe072fe1617bf19af957e942a97" # web-design-guidelines 1.1.0
+PLAYWRIGHT_MCP="@playwright/mcp@0.0.88"
 
 REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
 CLAUDE_DIR="$HOME/.claude"

@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.1.3 (2026-12-31)
+- graphify 0.9.119 → 0.9.133: terse `file:line` lookups (`def`, `callers`, `chain`, `importers`, `tests`, `outline`) and CSS and Liquid extractors. `graphify clone` now accepts only anchored GitHub URLs and refuses path traversal and option injection, and URL fetches block cloud metadata endpoints. Its skill still suggests Graphify Cloud, which `rules/local-first.md` still cancels out.
+- impeccable 4.12.0 → 4.13.20: reference rewrites and engine 0.1.55, still checksum-verified. The launcher's new Codex hook offer runs only when a Codex plugin manifest sits above the skill folder, so it stays inert in `~/.claude/skills`.
+- web-design-guidelines: pin moved to vercel-labs/agent-skills `18e8440`; the installed files are unchanged.
+- `@playwright/mcp` 0.0.86 → 0.0.88 (Playwright 1.67): new opt-in options (`--bind`, extension session resume, close tabs on disconnect), all off by default.
+- Held back: taste-skill 2.6, which adds a Stop hook that runs its own script and 515 scripts in all, needs the full new-tool review. awesome-design-md stays at `fcc7028`: the 50 files added since carry the getdesign.md License, which forbids redistribution, in place of the repo's MIT licence, and the README now advertises a paid plan.
+
 ## v0.1.2 (2026-12-02)
 - `rules/karpathy.md`: verify before you claim. Facts about code, data, results, versions or status are checked and cited (`file:line` or command output), or marked "unverified"; missing information means stop and ask
 
